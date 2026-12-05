@@ -1,0 +1,20 @@
+NHẬP KHO NHÀ HÀNG – BẢN PWA
+
+CÀI ĐẶT TRÊN IPHONE
+1. Đưa toàn bộ file trong thư mục này lên một hosting HTTPS (ví dụ GitHub Pages hoặc Netlify). Giữ nguyên cấu trúc thư mục.
+2. Mở đường dẫn HTTPS bằng Safari trên iPhone. Chờ trang tải hoàn tất khi đang có Internet.
+3. Nhấn nút Chia sẻ của Safari → Thêm vào Màn hình chính → Thêm. Mở ứng dụng từ biểu tượng vừa tạo.
+4. Mở ứng dụng khi còn Internet ít nhất một lần để tải thư viện OCR/Excel. Thử OCR một ảnh hoá đơn trước khi dùng ngoại tuyến.
+
+TÍNH NĂNG
+- Giữ các nhóm Rau củ quả, Cá, Tôm-Hải sản, Thịt-Gà-Vịt và phân loại đồ ăn nhân viên.
+- Dữ liệu nhập lưu trong bộ nhớ trình duyệt trên thiết bị (localStorage).
+- Sao lưu tạo file JSON; Khôi phục thay thế dữ liệu hiện tại sau khi xác nhận.
+- Báo cáo ngày/tháng; xuất .xlsx thật và CSV; chế độ chụp báo cáo ngày.
+- OCR tiếng Việt chạy bằng Tesseract.js trên thiết bị sau khi tải thư viện và dữ liệu ngôn ngữ. OCR có thể đọc sai chữ/số; phải kiểm tra và sửa trước khi lưu.
+
+LƯU Ý QUAN TRỌNG
+- Đây là bộ PWA cần được lưu trữ trên HTTPS. File HTML mở trực tiếp bằng file:// không thể cài service worker/PWA.
+- Service worker hiện cache bộ khung ứng dụng cùng file manifest/icon. OCR và Excel dùng thư viện/CDN ngoài; cần mở online và chạy thử OCR ít nhất một lần. Không thể bảo đảm OCR vẫn chạy offline trên mọi iPhone/trình duyệt nếu tài nguyên bên thứ ba chưa được cache.
+- Không xoá dữ liệu Safari/website hoặc gỡ ứng dụng trước khi sao lưu JSON. LocalStorage có thể bị hệ điều hành dọn trong một số trường hợp.
+- Ứng dụng không gửi dữ liệu phiếu nhập lên máy chủ; thư viện OCR được tải từ CDN khi cần.
